@@ -1,6 +1,6 @@
 mixed-port: 7890
 allow-lan: false
-mode: global
+mode: rule
 log:
   level: info
 
@@ -38,4 +38,26 @@ proxy-groups:
     tolerance: 50
 
 rules:
+  - DOMAIN-SUFFIX,local,DIRECT
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - DOMAIN-KEYWORD,baidu,DIRECT
+  - DOMAIN-KEYWORD,baidu.com,DIRECT
+  - DOMAIN-KEYWORD,taobao,DIRECT
+  - DOMAIN-KEYWORD,alibaba,DIRECT
+  - DOMAIN-KEYWORD,qq.com,DIRECT
+  - DOMAIN-KEYWORD,weixin,DIRECT
+  - DOMAIN-KEYWORD,wechat,DIRECT
+  - DOMAIN-KEYWORD,163.com,DIRECT
+  - DOMAIN-KEYWORD,126.com,DIRECT
+  - DOMAIN-KEYWORD,sohu.com,DIRECT
+  - DOMAIN-KEYWORD,csdn,DIRECT
+  - DOMAIN-KEYWORD,zhihu,DIRECT
+  - DOMAIN-KEYWORD,jd.com,DIRECT
+  - DOMAIN-KEYWORD,360,DIRECT
+  - DOMAIN-KEYWORD,sina.com,DIRECT
+  - DOMAIN-KEYWORD,netease,DIRECT
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - GEOIP,CN,DIRECT
   - MATCH,PROXY
